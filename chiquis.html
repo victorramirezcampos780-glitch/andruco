@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Perdóname 💛</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      background: linear-gradient(135deg, #fffbea, #ffe8a1);
+      font-family: 'Arial', sans-serif;
+      overflow: hidden;
+      text-align: center;
+      position: relative;
+    }
+
+    h1 {
+      max-width: 80%;
+      font-size: 2.2em;
+      color: #d4a017;
+      margin-bottom: 20px;
+      opacity: 0;
+      animation: aparecer 3s ease forwards;
+      line-height: 1.4em;
+    }
+
+    @keyframes aparecer {
+      to { opacity: 1; }
+    }
+
+    /* Botones principales */
+    button {
+      background: #ffcc00;
+      border: none;
+      padding: 15px 30px;
+      margin: 10px;
+      font-size: 1.2em;
+      border-radius: 15px;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.3s;
+      z-index: 2;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+      background: #ffdb4d;
+    }
+
+    /* Botón presióname */
+    #boton-secreto {
+      display: none;
+      background: #ffcc00;
+      border: none;
+      padding: 15px 30px;
+      font-size: 1.5em;
+      border-radius: 50px;
+      cursor: pointer;
+      margin-top: 15px;
+      animation: latir 1.2s infinite;
+      box-shadow: 0 0 15px rgba(255, 204, 0, 0.6);
+      transition: transform 0.3s ease, opacity 0.5s ease;
+    }
+
+    #boton-secreto:hover {
+      transform: scale(1.1);
+    }
+
+    @keyframes latir {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+
+    #mensaje {
+      margin-top: 20px;
+      font-size: 2em;
+      font-weight: bold;
+      color: #c99700;
+      display: none;
+      opacity: 0;
+      transition: opacity 1.5s ease;
+      z-index: 2;
+    }
+
+    .emoji {
+      position: absolute;
+      font-size: 3.5em;
+      animation: caer 3.2s linear infinite;
+      z-index: 1;
+      filter: drop-shadow(0 0 6px gold);
+    }
+
+    /* Parpadeo de luz */
+    .emoji.parpadeo {
+      animation: caer 3.2s linear infinite, brillar 1.5s infinite alternate;
+    }
+
+    @keyframes caer {
+      from { transform: translateY(-10vh) rotate(0deg); }
+      to { transform: translateY(110vh) rotate(360deg); }
+    }
+
+    @keyframes brillar {
+      from { filter: drop-shadow(0 0 6px gold); }
+      to { filter: drop-shadow(0 0 18px gold); }
+    }
+
+    /* Corazón decorativo fijo */
+    .corazon {
+      position: absolute;
+      top: 15%;
+      font-size: 6em;
+      color: red;
+      animation: latir 1.2s infinite;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+  <h1>Chiquis, perdóname por no haberte podido dar tus flores amarillas. Sé que no es lo mismo, pero te doy esto con todo mi cariño. Te amo de verdad y prometo compensarlo pronto. 💛</h1>
+  
+  <!-- Corazón central -->
+  <div class="corazon">❤️</div>
+
+  <div>
+    <button onclick="perdonar()">Ok, te perdono 💛</button>
+    <button onclick="noPerdonar()">No te perdono 😢</button>
+  </div>
+
+  <!-- Botón especial oculto -->
+  <button id="boton-secreto" onclick="mostrarSecreto()">💛 Presióname 💛</button>
+
+  <div id="mensaje"></div>
+
+  <!-- Música de fondo -->
+  <audio id="musica" loop>
+    <source src="https://github.com/victorramirezcampos780-glitch/andruco/raw/refs/heads/main/Te%20amo%20y%20m%C3%A1s%20-%20El%20Libro%20de%20la%20Vida.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    function reproducirMusica() {
+      const musica = document.getElementById("musica");
+      musica.play().catch(err => console.log("Bloqueo de autoplay:", err));
+    }
+
+    function crearLluvia() {
+      setInterval(() => {
+        const emoji = document.createElement("div");
+        emoji.classList.add("emoji");
+
+        // Random: 🌻 o 💛
+        emoji.innerText = Math.random() > 0.5 ? "🌻" : "💛";
+
+        // Posición y tamaño
+        emoji.style.left = Math.random() * 100 + "vw";
+        emoji.style.fontSize = (Math.random() * 1.5 + 3) + "em";
+        emoji.style.animationDuration = (Math.random() * 1.5 + 2.5) + "s";
+
+        // Algunos con parpadeo
+        if (Math.random() > 0.6) emoji.classList.add("parpadeo");
+
+        document.body.appendChild(emoji);
+        setTimeout(() => { emoji.remove(); }, 5000);
+      }, 250);
+    }
+
+    function mostrarMensaje(texto) {
+      const mensaje = document.getElementById("mensaje");
+      mensaje.innerText = texto;
+      mensaje.style.display = "block";
+      setTimeout(() => {
+        mensaje.style.opacity = 1;
+      }, 100);
+
+      // Mostrar botón secreto
+      const botonSecreto = document.getElementById("boton-secreto");
+      setTimeout(() => { botonSecreto.style.display = "inline-block"; }, 1000);
+    }
+
+    function perdonar() {
+      mostrarMensaje("Gracias, amor. Te amo mucho, chiquis 💛🌻✨");
+      reproducirMusica();
+      crearLluvia();
+    }
+
+    function noPerdonar() {
+      mostrarMensaje("De igual forma, me disculpo 🙏💛");
+      reproducirMusica();
+      crearLluvia();
+    }
+
+    function mostrarSecreto() {
+      mostrarMensaje("Eres lo mejor que me pasó en la vida 💛🌻✨");
+      // Hace desaparecer el botón
+      const boton = document.getElementById("boton-secreto");
+      boton.style.opacity = 0;
+      setTimeout(() => { boton.style.display = "none"; }, 500);
+    }
+  </script>
+</body>
+</html>
